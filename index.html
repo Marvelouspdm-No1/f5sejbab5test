@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>F5 Sejarah Bab 5 Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f2f2f2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .question {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .result {
+            background: #e6ffe6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .history {
+            background: #e6f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #ddd;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+        .save-buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .save-btn {
+            background-color: #2196F3;
+            margin: 5px;
+        }
+        .save-btn:hover {
+            background-color: #0b7dda;
+        }
+        .download-btn {
+            background-color: #FF6B35;
+            margin: 5px;
+        }
+        .download-btn:hover {
+            background-color: #E55A2B;
+        }
+        #reportCanvas {
+            text-align: center;
+        }
+        .canvas-container {
+            display: inline-block;
+            margin: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: white;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 15px 12px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            line-height: 1.4;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+        }
+        label:hover {
+            background-color: #f5f5f5;
+            border-color: #2196F3;
+        }
+        label:active {
+            background-color: #e3f2fd;
+        }
+        input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #2196F3;
+        }
+        label.selected {
+            background-color: #e3f2fd;
+            border-color: #2196F3;
+            font-weight: bold;
+        }
+        
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                font-size: 16px;
+            }
+            .question {
+                padding: 20px 15px;
+                margin-bottom: 15px;
+            }
+            label {
+                padding: 18px 15px;
+                font-size: 17px;
+                min-height: 60px;
+            }
+            input[type="radio"] {
+                width: 22px;
+                height: 22px;
+                margin-right: 15px;
+            }
+            button {
+                padding: 15px 25px;
+                font-size: 17px;
+                margin: 8px 5px;
+                width: 100%;
+                max-width: 300px;
+            }
+            h2 {
+                font-size: 20px;
+                line-height: 1.3;
+            }
+            .info-box {
+                padding: 15px 12px;
+                font-size: 15px;
+            }
+            .tab {
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+        }
+        .info-box {
+            background: #e6f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+
+<h2>F5 Sejarah Bab 5 Quiz - Pembentukan Malaysia</h2>
+<div class="info-box">
+    <p><strong>💡 温馨提示：</strong></p>
+    <p>• 🖼️ <strong>生成成绩单图片</strong> - 制作正式的成绩单图片，可保存和分享</p>
+    <p>• 💾 <strong>保存进度功能</strong> - 可以随时保存测验进度，稍后继续作答</p>
+    <p>• 📚 本测验涵盖Pembentukan Malaysia的重要知识点</p>
+    <p>• 📱 手机端已优化，选项按钮更大更容易点击</p>
+</div>
+
+<div class="tabs">
+    <div class="tab active" onclick="showTab('quiz')">做测验</div>
+    <div class="tab" onclick="showTab('history')">查看记录</div>
+</div>
+
+<div id="quiz" class="tab-content active">
+    <form id="quizForm">
+        <label>Name (名字):</label><br>
+        <input type="text" id="name" required><br><br>
+
+        <label>Form (年级):</label><br>
+        <select id="form" required>
+            <option value="">Select</option>
+            <option value="F1">F1</option>
+            <option value="F2">F2</option>
+            <option value="F3">F3</option>
+            <option value="F4">F4</option>
+            <option value="F5">F5</option>
+        </select><br><br>
+
+        <div id="questions"></div>
+
+        <button type="button" onclick="submitQuiz()">提交答案</button>
+        <button type="button" onclick="saveProgress()">保存进度</button>
+        <button type="button" onclick="loadProgress()">加载进度</button>
+    </form>
+
+    <div id="result" class="result hidden"></div>
+</div>
+
+<div id="history" class="tab-content">
+    <h3>你的测验记录</h3>
+    <div id="historyList"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "Idea gagasan Malaysia ialah konsep yang menggabungkan beberapa bekas tanah jajahan British. Siapakah yang mencadangkan idea gagasan Malaysia untuk menggabungkan Persekutuan Tanah Melayu dengan Sarawak, Sabah, Singapura dan Brunei?",
+        options: ["Dato' Onn Jaafar", "Tunku Abdul Rahman Putra al-Haj", "Sir Malcolm MacDonald", "Lord Brassey"],
+        answer: "Tunku Abdul Rahman Putra al-Haj",
+        explain: "Tunku Abdul Rahman Putra al-Haj adalah tokoh yang mencadangkan idea gagasan Malaysia untuk menggabungkan Persekutuan Tanah Melayu dengan Sarawak, Sabah, Singapura dan Brunei untuk merdeka dalam satu sistem Kerajaan Persekutuan.",
+        encourage: "优秀！您准确掌握了马来西亚构想的主要提倡者。东姑阿都拉曼确实是这个伟大构想的关键人物！"
+    },
+    {
+        q: "Pada tahun 1887, Lord Brassey (Pengarah Syarikat Berpiagam Borneo Utara) mencadangkan penggabungan wilayah. Apakah tujuan utama cadangan beliau?",
+        options: ["Keselamatan", "Potensi ekonomi", "Dekolonisasi", "Keseimbangan penduduk"],
+        answer: "Potensi ekonomi",
+        explain: "Lord Brassey pada tahun 1887 mencadangkan penggabungan Sarawak, Sabah, negeri Melayu dan NNS dengan tujuan utama melihat potensi ekonomi yang besar.",
+        encourage: "太棒了！您理解了英国早期官员提出联合构想的经济动机。经济因素确实是重要推动力！"
+    },
+    {
+        q: "Sir Malcolm MacDonald pada tahun 1951 mencadangkan penggabungan tanah jajahan British di Asia Tenggara. Apakah tujuan utama cadangan beliau?",
+        options: ["Potensi ekonomi", "Menyesuaikannya dengan rancangan dekolonisasi", "Keselamatan", "Kepentingan ekonomi"],
+        answer: "Menyesuaikannya dengan rancangan dekolonisasi",
+        explain: "Sir Malcolm MacDonald pada 1951 mencadangkan penggabungan tanah jajahan British di Asia Tenggara untuk menyesuaikannya dengan rancangan dekolonisasi dan membentuk satu entiti politik dan ekonomi.",
+        encourage: "精彩！您掌握了1951年麦当劳爵士提出联合构想与去殖民化计划的关系。这显示了您对历史脉络的理解！"
+    },
+    {
+        q: "Mengapakah Tunku Abdul Rahman menganggap penyatuan dengan Singapura penting dalam konteks keselamatan?",
+        options: ["Menghalang pengaruh Indonesia", "Membendung ancaman komunis di Singapura", "Menguatkan ekonomi", "Menyeimbangkan penduduk"],
+        answer: "Membendung ancaman komunis di Singapura",
+        explain: "Tunku Abdul Rahman menganggap Singapura akan menjadi pusat kegiatan komunis. Oleh itu, penyatuan dengan Singapura dapat memberikan kuasa kepada Kerajaan Persekutuan dalam bidang keselamatan dan pertahanan bagi membendung ancaman komunis.",
+        encourage: "出色！您理解了安全因素在马来西亚形成中的重要性。防范共产主义威胁确实是关键考量！"
+    },
+    {
+        q: "Selain ancaman komunis di Singapura, Sarawak juga berhadapan dengan ancaman komunis. Organisasi komunis apakah yang mengancam Sarawak?",
+        options: ["Parti Komunis Malaya", "Clandestine Communist Organization (CCO)", "Parti Rakyat", "Barisan Sosialis"],
+        answer: "Clandestine Communist Organization (CCO)",
+        explain: "Sarawak berhadapan dengan ancaman komunis melalui gerakan Clandestine Communist Organization (CCO). Dengan penyertaan Sarawak, kerajaan British berharap dapat membendung ancaman komunis ini.",
+        encourage: "很好！您准确识别了威胁砂拉越的共产主义组织CCO。这体现了您对各州面临挑战的深入了解！"
+    },
+    {
+        q: "Mengapakah penggabungan Sarawak, Sabah dan Brunei penting dalam konteks keseimbangan penduduk?",
+        options: ["Mengurangkan populasi Cina", "Menyeimbangkan komposisi antara kaum Melayu dengan Cina", "Meningkatkan populasi Melayu", "Mengurangkan populasi India"],
+        answer: "Menyeimbangkan komposisi antara kaum Melayu dengan Cina",
+        explain: "Jika hanya menerima Singapura dalam Persekutuan akan mewujudkan ketidakseimbangan komposisi penduduk antara orang Melayu dengan orang Cina. Penggabungan Sarawak, Sabah dan Brunei akan menyeimbangkan komposisi antara kaum.",
+        encourage: "非常好！您理解了人口平衡在马来西亚形成中的重要战略考量。这种平衡对国家稳定很重要！"
+    },
+    {
+        q: "Parti politik manakah di Sarawak yang awalnya menentang pembentukan Malaysia tetapi kemudian menyokong berdasarkan cadangan JSKM?",
+        options: ["BARJASA", "PANAS", "SUPP", "PESAKA"],
+        answer: "SUPP",
+        explain: "SUPP (Sarawak United People's Party) yang dipimpin oleh Ong Kee Hui awalnya menentang pembentukan Malaysia, tetapi kemudian menyokong berdasarkan cadangan Jawatankuasa Setia Kawan Malaysia (JSKM).",
+        encourage: "精准！您掌握了砂拉越政党对马来西亚形成的复杂态度变化。SUPP的立场转变确实很重要！"
+    },
+    {
+        q: "Siapakah pemimpin di Sabah yang menyatakan minat untuk membawa Sabah bergabung dengan Persekutuan Tanah Melayu?",
+        options: ["Donald Stephens", "Datu Mustapha Datu Harun", "Temenggung Jugah", "Ong Kee Hui"],
+        answer: "Datu Mustapha Datu Harun",
+        explain: "Datu Mustapha Datu Harun dalam pertemuan dengan Tunku Abdul Rahman Putra al-Haj menyatakan minat untuk membawa Sabah bergabung dengan Persekutuan Tanah Melayu.",
+        encourage: "优秀！您准确识别了沙巴关键领袖达图慕斯塔法在马来西亚形成中的作用。他的支持非常关键！"
+    },
+    {
+        q: "Negara manakah yang pada awalnya tidak menentang idea Malaysia tetapi kemudian melancarkan konfrontasi selepas Pemberontakan Brunei 1962?",
+        options: ["Filipina", "Thailand", "Indonesia", "Singapura"],
+        answer: "Indonesia",
+        explain: "Pada peringkat awal, Kerajaan Indonesia tidak menentang idea Malaysia. Namun, selepas Pemberontakan Brunei 7 Disember 1962, penentangan berlaku dan Indonesia melancarkan konfrontasi.",
+        encourage: "很好！您理解了印尼对马来西亚态度的转变过程。1962年文莱起义确实是转折点！"
+    },
+    {
+        q: "Siapakah yang mempengerusikan Jawatankuasa Setia Kawan Malaysia (JSKM)?",
+        options: ["Tunku Abdul Rahman", "Donald Stephens", "Datu Mustapha", "Lee Kuan Yew"],
+        answer: "Donald Stephens",
+        explain: "Jawatankuasa Setia Kawan Malaysia (JSKM) dipengerusikan oleh Donald Stephens. Tujuannya adalah untuk meyakinkan penduduk Sarawak dan Sabah tentang pembentukan Malaysia.",
+        encourage: "精确！您掌握了JSKM的领导结构。唐纳德·史蒂芬斯在说服东马人民方面发挥了重要作用！"
+    },
+    {
+        q: "Referendum di Singapura diadakan pada awal bulan September 1962. Apakah keputusan referendum tersebut?",
+        options: ["Rakyat Singapura menolak Malaysia", "Rakyat Singapura bersetuju bergabung membentuk Malaysia", "Referendum dibatalkan", "Keputusan tidak pasti"],
+        answer: "Rakyat Singapura bersetuju bergabung membentuk Malaysia",
+        explain: "Keputusan referendum mendapati rakyat Singapura bersetuju untuk bergabung membentuk Malaysia. Keputusan ini membolehkan Singapura menyertai Malaysia.",
+        encourage: "太好了！您掌握了新加坡公投的历史结果。这个公投对马来西亚形成具有决定性意义！"
+    },
+    {
+        q: "Siapakah yang mengetuai Suruhanjaya Cobbold?",
+        options: ["Sir Anthony Abell", "Lord Cobbold", "Sir David Watherston", "Muhammad Ghazali Shafie"],
+        answer: "Lord Cobbold",
+        explain: "Suruhanjaya Cobbold dipengerusikan oleh Lord Cobbold. Ahli lain termasuk Sir Anthony Abell, Sir David Watherston, Muhammad Ghazali Shafie dan Wong Pow Nee.",
+        encourage: "出色！您准确识别了科博德委员会的主席。这个委员会对评估沙砂人民意愿很重要！"
+    },
+    {
+        q: "Menurut laporan Suruhanjaya Cobbold, berapa peratus penduduk Sarawak dan Sabah yang menyokong pembentukan Malaysia?",
+        options: ["Satu pertiga", "Dua pertiga", "Setengah", "Tiga perempat"],
+        answer: "Dua pertiga",
+        explain: "Laporan Suruhanjaya Cobbold mendapati bahawa dua pertiga penduduk Sarawak dan Sabah menyokong pembentukan Malaysia.",
+        encourage: "很好！您记住了科博德委员会报告的关键统计数据。三分之二的支持率显示了强大的民意基础！"
+    },
+    {
+        q: "Perjanjian Malaysia ditandatangani pada 9 Julai 1963 di London. Perjanjian ini juga dikenali sebagai apakah?",
+        options: ["London Agreement", "Malaysia Agrement (MA63)", "Federation Agreement", "Colonial Agreement"],
+        answer: "Malaysia Agrement (MA63)",
+        explain: "Perjanjian Julai 1963 turut dikenali sebagai Perjanjian Malaysia atau Malaysia Agrement (MA63). Perjanjian ini ditandatangani pada 9 Julai 1963 di London.",
+        encourage: "精准！您掌握了1963年马来西亚协定的正式名称。MA63至今仍是重要的历史文件！"
+    },
+    {
+        q: "Berdasarkan Perjanjian Malaysia 1963, berapa banyak kerusi Parlimen yang diberikan kepada Sarawak?",
+        options: ["15 kerusi", "16 kerusi", "20 kerusi", "24 kerusi"],
+        answer: "24 kerusi",
+        explain: "Menurut Perjanjian Malaysia 1963, kerusi Parlimen diberikan kepada Singapura sebanyak 15 kerusi, Sarawak 24 kerusi, dan Sabah 16 kerusi.",
+        encourage: "太棒了！您准确记住了砂拉越在国会的席位分配。24个席位体现了砂拉越的重要地位！"
+    },
+    {
+        q: "Pengisytiharan Malaysia pada 16 September 1963 diadakan serentak di tiga tempat. Yang manakah BUKAN antara tempat tersebut?",
+        options: ["Kuala Lumpur", "Sarawak", "Sabah", "Singapura"],
+        answer: "Singapura",
+        explain: "Istiadat pengisytiharan Malaysia pada 16 September 1963 diadakan serentak di Kuala Lumpur, Sarawak dan Sabah. Singapura tidak termasuk dalam pengisytiharan serentak ini.",
+        encourage: "聪明！您注意到了马来西亚宣言仪式的地点细节。新加坡当时的情况确实特殊！"
+    },
+    {
+        q: "Siapakah yang menjadi Yang di-Pertua Negeri Sarawak yang pertama?",
+        options: ["Datu Mustapha Datu Harun", "Datu Abang Haji Openg Abang Sapiee", "Donald Stephens", "Temenggung Jugah"],
+        answer: "Datu Abang Haji Openg Abang Sapiee",
+        explain: "Datu Abang Haji Openg Abang Sapiee mengangkat sumpah jawatan sebagai Yang di-Pertua Negeri Sarawak yang pertama semasa pengisytiharan Malaysia pada 16 September 1963.",
+        encourage: "出色！您掌握了砂拉越首任州元首的历史资料。达图阿邦哈吉奥彭确实是重要历史人物！"
+    },
+    {
+        q: "Apakah peristiwa yang berlaku di Tebedu, Sarawak pada 12 April 1963?",
+        options: ["Referendum", "Rundingan", "Pendaratan tentera Indonesia", "Pengisytiharan kemerdekaan"],
+        answer: "Pendaratan tentera Indonesia",
+        explain: "Tindakan ketenteraan terawal konfrontasi berlaku apabila pendaratan tentera dan separa tentera Indonesia di Tebedu, Sarawak pada 12 April 1963.",
+        encourage: "很好！您掌握了印尼对抗马来西亚的早期军事行动。特贝杜事件标志着武装冲突的开始！"
+    },
+    {
+        q: "Siapakah Menteri Luar Indonesia yang mengumumkan dasar konfrontasi terhadap Malaysia pada 20 Januari 1963?",
+        options: ["Presiden Soekarno", "Dr. Subandrio", "Dr. Mohammad Hatta", "Jenderal Suharto"],
+        answer: "Dr. Subandrio",
+        explain: "Pada 20 Januari 1963, Dr. Subandrio, Menteri Luar Indonesia mengumumkan dasar konfrontasi terhadap Malaysia dengan alasan mengancam kedudukan Indonesia.",
+        encourage: "准确！您识别了宣布对抗政策的印尼外长苏班德里奥博士。这是马印关系的关键转折点！"
+    },
+    {
+        q: "Konfrontasi Indonesia terhadap Malaysia berakhir pada tahun 1966. Siapakah yang menandatangani Perjanjian Persetujuan Normalisasi Hubungan Indonesia-Malaysia di Jakarta pada 11 Ogos 1966?",
+        options: ["Tunku Abdul Rahman", "Tun Abdul Razak Hussein", "Tun Dr. Ismail", "Dato' Seri Najib Razak"],
+        answer: "Tun Abdul Razak Hussein",
+        explain: "Tun Abdul Razak Hussein menandatangani perjanjian Persetujuan Normalisasi Hubungan Indonesia-Malaysia di Jakarta pada 11 Ogos 1966, yang menamatkan konfrontasi.",
+        encourage: "完美！您掌握了结束马印对抗的关键协议签署者。敦阿都拉萨在外交方面贡献巨大！"
+    }
+];
+
+function showTab(tabId) {
+    // Hide all tab contents
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Deactivate all tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Show selected tab content
+    document.getElementById(tabId).classList.add('active');
+    
+    // Activate selected tab
+    event.currentTarget.classList.add('active');
+    
+    // If history tab is selected, load history
+    if (tabId === 'history') {
+        loadHistory();
+    }
+}
+
+function submitQuiz() {
+    const name = document.getElementById('name').value;
+    const form = document.getElementById('form').value;
+    
+    if (!name || !form) {
+        alert("请填写完整的个人信息！");
+        return;
+    }
+    
+    let score = 0;
+    let results = [];
+    let unanswered = 0;
+    
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const isCorrect = selected && selected.value === q.answer;
+        
+        if (isCorrect) score++;
+        if (!selected) unanswered++;
+        
+        results.push({
+            question: q.q,
+            selected: selected ? selected.value : "未作答",
+            correct: q.answer,
+            isCorrect: isCorrect,
+            explain: q.explain,
+            encourage: q.encourage
+        });
+    });
+    
+    // Save the attempt to history
+    saveAttempt(name, form, score, results);
+    
+    // Display results
+    displayResults(name, form, score, results, unanswered);
+}
+
+function displayResults(name, form, score, results, unanswered) {
+    let output = `
+        <h3>名字: ${name}</h3>
+        <h3>年级: ${form}</h3>
+        <h3>得分: <span class="${score >= 16 ? 'correct' : 'incorrect'}">${score} / 20</span></h3>
+        ${unanswered > 0 ? `<p>注意：你有 ${unanswered} 题没有作答</p>` : ''}
+        <p>${getFeedback(score)}</p>
+        <div class="save-buttons">
+            <button class="download-btn" onclick="generateReportImage('${name}', '${form}', ${score}, ${unanswered})">🖼️ 生成成绩单图片</button>
+        </div>
+        <div id="reportCanvas" style="margin-top: 20px;"></div>
+        <hr>
+    `;
+    
+    results.forEach((r, index) => {
+        output += `
+            <div class="question">
+                <p><strong>第${index + 1}题：${r.isCorrect ? '正确 ✅' : '错误 ❌'}</strong></p>
+                <p>题目: ${r.question}</p>
+                ${!r.isCorrect ? `<p>你的答案: <span class="incorrect">${r.selected}</span></p>` : ''}
+                <p>正确答案: <span class="correct">${r.correct}</span></p>
+                <p>解释: ${r.explain}</p>
+                <p>鼓励: ${r.encourage}</p>
+            </div>
+        `;
+    });
+    
+    document.getElementById('result').innerHTML = output;
+    document.getElementById('result').classList.remove('hidden');
+    
+    // Scroll to results
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+}
+
+function getFeedback(score) {
+    if (score === 20) {
+        return "太厉害啦！全对耶！你对Pembentukan Malaysia的掌握非常完美！🎉 历史学霸就是你！";
+    } else if (score >= 18) {
+        return "成绩优异！你对马来西亚形成的理解很深入，只有少许细节需要注意！✨ 继续保持！";
+    } else if (score >= 15) {
+        return "很不错！基本概念都掌握了，对历史发展脉络理解得很好！😊 加油！";
+    } else if (score >= 12) {
+        return "有进步空间！建议多复习马来西亚构想和政治协商的内容，你会更棒的！💪";
+    } else if (score >= 8) {
+        return "需要加强复习哦！重点关注马来西亚形成的背景和重要协议！📚";
+    } else {
+        return "建议重新学习这个章节，多看课本和笔记，历史需要慢慢积累的！🌱 不要放弃！";
+    }
+}
+
+// 日期格式化函数：DD/MM/YYYY
+function formatDate(date) {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+
+function generateReportImage(name, form, score, unanswered) {
+    // Get current quiz results for error analysis
+    let wrongAnswers = [];
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const isCorrect = selected && selected.value === q.answer;
+        if (!isCorrect) {
+            wrongAnswers.push({
+                number: index + 1,
+                question: q.q.substring(0, 50) + "...",
+                selected: selected ? selected.value : "未作答",
+                correct: q.answer
+            });
+        }
+    });
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Calculate canvas height based on number of wrong answers
+    const baseHeight = 800;
+    const errorHeight = wrongAnswers.length * 30 + 100; // 30px per error + some padding
+    canvas.width = 800;
+    canvas.height = Math.max(baseHeight, baseHeight + errorHeight);
+    
+    // Background gradient
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, '#f8f9fa');
+    gradient.addColorStop(1, '#e9ecef');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Header background
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillRect(0, 0, canvas.width, 120);
+    
+    // Title
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 28px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('F5 Sejarah Bab 5 Quiz', canvas.width/2, 45);
+    ctx.font = 'bold 24px Arial';
+    ctx.fillText('Pembentukan Malaysia', canvas.width/2, 75);
+    ctx.font = '18px Arial';
+    ctx.fillText('马来西亚形成成绩单', canvas.width/2, 100);
+    
+    // Student Info Section
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 24px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText('学生信息 Student Information', 50, 170);
+    
+    ctx.font = '20px Arial';
+    ctx.fillText(`姓名 Name: ${name}`, 50, 210);
+    ctx.fillText(`年级 Form: ${form}`, 50, 240);
+    ctx.fillText(`测验日期 Date: ${formatDate(new Date())}`, 50, 270);
+    
+    // Score Section
+    const percentage = Math.round((score / 20) * 100);
+    
+    ctx.fillStyle = '#2196F3';
+    ctx.font = 'bold 24px Arial';
+    ctx.fillText('测验成绩 Test Results', 50, 320);
+    
+    // Score circle
+    const centerX = canvas.width - 150;
+    const centerY = 370;
+    const radius = 80;
+    
+    // Draw score circle background
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = score >= 16 ? '#4CAF50' : score >= 12 ? '#FF9800' : '#F44336';
+    ctx.fill();
+    
+    // Score text in circle
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 36px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${score}/20`, centerX, centerY - 10);
+    ctx.font = 'bold 20px Arial';
+    ctx.fillText(`${percentage}%`, centerX, centerY + 20);
+    
+    // Detailed scores
+    ctx.fillStyle = '#333';
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText(`总分 Total Score: ${score}/20 (${percentage}%)`, 50, 360);
+    
+    if (unanswered > 0) {
+        ctx.fillStyle = '#F44336';
+        ctx.fillText(`未作答题目 Unanswered: ${unanswered} 题`, 50, 390);
+    }
+    
+    // Performance Analysis
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 24px Arial';
+    let currentY = unanswered > 0 ? 450 : 420;
+    ctx.fillText('表现分析 Performance Analysis', 50, currentY);
+    
+    ctx.font = '18px Arial';
+    const feedback = getFeedback(score);
+    const words = feedback.split(' ');
+    let line = '';
+    currentY += 30;
+    
+    for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        const testWidth = metrics.width;
+        if (testWidth > 700 && n > 0) {
+            ctx.fillText(line, 50, currentY);
+            line = words[n] + ' ';
+            currentY += 25;
+        } else {
+            line = testLine;
+        }
+    }
+    ctx.fillText(line, 50, currentY);
+    
+    // Wrong Answers Section (show ALL wrong answers)
+    if (wrongAnswers.length > 0) {
+        currentY += 50;
+        ctx.fillStyle = '#F44336';
+        ctx.font = 'bold 20px Arial';
+        ctx.fillText(`错题分析 Wrong Answers (${wrongAnswers.length} 题)`, 50, currentY);
+        
+        ctx.fillStyle = '#333';
+        ctx.font = '16px Arial';
+        
+        // Show ALL wrong answers
+        wrongAnswers.forEach((error, index) => {
+            currentY += 30;
+            ctx.fillText(`${index + 1}. 第${error.number}题: ${error.selected} → ${error.correct}`, 50, currentY);
+        });
+    }
+    
+    // Footer
+    ctx.fillStyle = '#666';
+    ctx.font = '14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('继续加油，学好马来西亚历史！Keep studying Malaysian History!', canvas.width/2, canvas.height - 30);
+    
+    // Display canvas and download options
+    const reportDiv = document.getElementById('reportCanvas');
+    reportDiv.innerHTML = `
+        <div class="canvas-container">
+            <h3>📋 成绩单已生成</h3>
+            <canvas id="generatedCanvas" width="800" height="${canvas.height}" style="max-width: 100%; height: auto; border: 1px solid #ddd;"></canvas>
+            <div style="margin-top: 15px;">
+                <button class="download-btn" onclick="downloadReportImage()">💾 下载图片</button>
+                <button class="save-btn" onclick="shareReportImage()">📤 分享图片</button>
+            </div>
+            <p style="color: #666; font-size: 14px; margin-top: 10px;">
+                💡 提示：点击"下载图片"保存到设备，或点击"分享图片"通过其他应用分享
+            </p>
+        </div>
+    `;
+    
+    // Copy canvas content to displayed canvas
+    const displayCanvas = document.getElementById('generatedCanvas');
+    displayCanvas.height = canvas.height;
+    const displayCtx = displayCanvas.getContext('2d');
+    displayCtx.drawImage(canvas, 0, 0);
+    
+    // Store canvas globally for download
+    window.reportCanvas = canvas;
+    
+    // Scroll to canvas
+    reportDiv.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadReportImage() {
+    if (window.reportCanvas) {
+        const today = new Date();
+        const dateStr = formatDate(today).replace(/\//g, '-'); // 替换/为-用于文件名
+        const link = document.createElement('a');
+        link.download = `F5_Sejarah_Bab5_成绩单_${dateStr}.png`;
+        link.href = window.reportCanvas.toDataURL();
+        link.click();
+    }
+}
+
+function shareReportImage() {
+    if (navigator.share && window.reportCanvas) {
+        // Convert canvas to blob
+        window.reportCanvas.toBlob(function(blob) {
+            const file = new File([blob], 'F5_Sejarah_Bab5_成绩单.png', { type: 'image/png' });
+            navigator.share({
+                title: 'F5 Sejarah Bab 5 Quiz 成绩单',
+                text: '我的马来西亚形成历史测验成绩单',
+                files: [file]
+            }).catch(err => {
+                console.log('分享失败:', err);
+                // Fallback to download
+                downloadReportImage();
+            });
+        });
+    } else {
+        // Fallback: just download the image
+        downloadReportImage();
+        alert('成绩单图片已下载到您的设备 📱');
+    }
+}
+
+function getGrade(score) {
+    if (score >= 19) return "A+ 优秀";
+    if (score >= 17) return "A 良好";  
+    if (score >= 15) return "B+ 不错";
+    if (score >= 13) return "B 及格";
+    if (score >= 10) return "C+ 需要努力";
+    if (score >= 8) return "C 需要加强";
+    return "D 需要重新学习";
+}
+
+function getSkillLevel(score) {
+    if (score >= 18) return "历史专家级 🌟";
+    if (score >= 15) return "历史熟练级 ⭐";
+    if (score >= 12) return "历史中级 📚";
+    if (score >= 8) return "历史初级 📖";
+    return "历史入门级 🔰";
+}
+
+function saveAttempt(name, form, score, results) {
+    const attempts = JSON.parse(localStorage.getItem('sejarahBab5QuizAttempts') || '[]');
+    const attempt = {
+        date: new Date().toLocaleString(),
+        name,
+        form,
+        score,
+        results
+    };
+    
+    attempts.unshift(attempt); // Add new attempt at beginning
+    localStorage.setItem('sejarahBab5QuizAttempts', JSON.stringify(attempts));
+}
+
+function loadHistory() {
+    const attempts = JSON.parse(localStorage.getItem('sejarahBab5QuizAttempts') || '[]');
+    const historyList = document.getElementById('historyList');
+    
+    if (attempts.length === 0) {
+        historyList.innerHTML = "<p>你还没有任何测验记录，快去做测验吧！</p>";
+        return;
+    }
+    
+    let html = "";
+    attempts.forEach((attempt, index) => {
+        html += `
+            <div class="question" style="margin-bottom: 20px; padding: 15px; background: white; border-radius: 8px;">
+                <h3>测验 #${index + 1} - ${attempt.date}</h3>
+                <p>姓名: ${attempt.name} | 年级: ${attempt.form}</p>
+                <p>得分: <strong>${attempt.score} / 20</strong></p>
+                <button onclick="viewAttemptDetails(${index})">查看详情</button>
+                <div style="margin-top: 10px;">
+                    <button class="download-btn" onclick="generateHistoryReportImage(${index})" style="font-size: 12px; padding: 8px 12px;">🖼️ 生成成绩单图片</button>
+                </div>
+                <div id="attemptDetails${index}" style="display: none; margin-top: 10px;">
+                    ${attempt.results.map((r, qIndex) => `
+                        <div style="margin-bottom: 15px; padding: 10px; background: ${r.isCorrect ? '#e6ffe6' : '#ffe6e6'}; border-radius: 5px;">
+                            <p><strong>第${qIndex + 1}题：${r.isCorrect ? '正确 ✅' : '错误 ❌'}</strong></p>
+                            <p>题目: ${r.question}</p>
+                            ${!r.isCorrect ? `<p>你的答案: ${r.selected}</p>` : ''}
+                            <p>正确答案: ${r.correct}</p>
+                            <p>解释: ${r.explain}</p>
+                            <p>鼓励: ${r.encourage}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    });
+    
+    historyList.innerHTML = html;
+}
+
+function generateHistoryReportImage(attemptIndex) {
+    const attempts = JSON.parse(localStorage.getItem('sejarahBab5QuizAttempts') || '[]');
+    const attempt = attempts[attemptIndex];
+    
+    if (!attempt) {
+        alert("找不到该测验记录！");
+        return;
+    }
+    
+    const unanswered = attempt.results.filter(r => r.selected === "未作答").length;
+    const wrongAnswers = attempt.results.filter(r => !r.isCorrect).map((r, index) => ({
+        number: attempt.results.indexOf(r) + 1,
+        question: r.question.substring(0, 50) + "...",
+        selected: r.selected,
+        correct: r.correct
+    }));
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Calculate canvas height based on number of wrong answers
+    const baseHeight = 800;
+    const errorHeight = wrongAnswers.length * 30 + 100;
+    canvas.width = 800;
+    canvas.height = Math.max(baseHeight, baseHeight + errorHeight);
+    
+    // Background gradient
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, '#f8f9fa');
+    gradient.addColorStop(1, '#e9ecef');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Header background
+    ctx.fillStyle = '#2c3e50';
+    ctx.fillRect(0, 0, canvas.width, 120);
+    
+    // Title
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 28px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('F5 Sejarah Bab 5 Quiz', canvas.width/2, 45);
+    ctx.font = 'bold 24px Arial';
+    ctx.fillText('Pembentukan Malaysia', canvas.width/2, 75);
+    ctx.font = '18px Arial';
+    ctx.fillText('马来西亚形成成绩单', canvas.width/2, 100);
+    
+    // Student Info Section
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 24px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText('学生信息 Student Information', 50, 170);
+    
+    // 格式化历史记录中的日期
+    let formattedDate;
+    try {
+        const attemptDate = new Date(attempt.date);
+        formattedDate = formatDate(attemptDate);
+    } catch (error) {
+        formattedDate = attempt.date; // 如果解析失败，使用原日期
+    }
+    
+    ctx.font = '20px Arial';
+    ctx.fillText(`姓名 Name: ${attempt.name}`, 50, 210);
+    ctx.fillText(`年级 Form: ${attempt.form}`, 50, 240);
+    ctx.fillText(`测验日期 Date: ${formattedDate}`, 50, 270);
+    
+    // Score Section
+    const percentage = Math.round((attempt.score / 20) * 100);
+    
+    ctx.fillStyle = '#2196F3';
+    ctx.font = 'bold 24px Arial';
+    ctx.fillText('测验成绩 Test Results', 50, 320);
+    
+    // Score circle
+    const centerX = canvas.width - 150;
+    const centerY = 370;
+    const radius = 80;
+    
+    // Draw score circle background
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+    ctx.fillStyle = attempt.score >= 16 ? '#4CAF50' : attempt.score >= 12 ? '#FF9800' : '#F44336';
+    ctx.fill();
+    
+    // Score text in circle
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 36px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${attempt.score}/20`, centerX, centerY - 10);
+    ctx.font = 'bold 20px Arial';
+    ctx.fillText(`${percentage}%`, centerX, centerY + 20);
+    
+    // Detailed scores
+    ctx.fillStyle = '#333';
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'left';
+    ctx.fillText(`总分 Total Score: ${attempt.score}/20 (${percentage}%)`, 50, 360);
+    
+    if (unanswered > 0) {
+        ctx.fillStyle = '#F44336';
+        ctx.fillText(`未作答题目 Unanswered: ${unanswered} 题`, 50, 390);
+    }
+    
+    // Performance Analysis
+    ctx.fillStyle = '#333';
+    ctx.font = 'bold 24px Arial';
+    let currentY = unanswered > 0 ? 450 : 420;
+    ctx.fillText('表现分析 Performance Analysis', 50, currentY);
+    
+    ctx.font = '18px Arial';
+    const feedback = getFeedback(attempt.score);
+    const words = feedback.split(' ');
+    let line = '';
+    currentY += 30;
+    
+    for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        const testWidth = metrics.width;
+        if (testWidth > 700 && n > 0) {
+            ctx.fillText(line, 50, currentY);
+            line = words[n] + ' ';
+            currentY += 25;
+        } else {
+            line = testLine;
+        }
+    }
+    ctx.fillText(line, 50, currentY);
+    
+    // Wrong Answers Section
+    if (wrongAnswers.length > 0) {
+        currentY += 50;
+        ctx.fillStyle = '#F44336';
+        ctx.font = 'bold 20px Arial';
+        ctx.fillText(`错题分析 Wrong Answers (${wrongAnswers.length} 题)`, 50, currentY);
+        
+        ctx.fillStyle = '#333';
+        ctx.font = '16px Arial';
+        
+        wrongAnswers.forEach((error, index) => {
+            currentY += 30;
+            ctx.fillText(`${index + 1}. 第${error.number}题: ${error.selected} → ${error.correct}`, 50, currentY);
+        });
+    }
+    
+    // Footer
+    ctx.fillStyle = '#666';
+    ctx.font = '14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('继续加油，学好马来西亚历史！Keep studying Malaysian History!', canvas.width/2, canvas.height - 30);
+    
+    // Create download link
+    let downloadDateStr;
+    try {
+        const attemptDate = new Date(attempt.date);
+        downloadDateStr = formatDate(attemptDate).replace(/\//g, '-');
+    } catch (error) {
+        downloadDateStr = attempt.date.replace(/[/:]/g, '-');
+    }
+    
+    const link = document.createElement('a');
+    link.download = `F5_Sejarah_Bab5_成绩单_${attempt.name}_${downloadDateStr}.png`;
+    link.href = canvas.toDataURL();
+    link.click();
+    
+    // Also show success message
+    alert('成绩单图片已下载！您可以保存或通过其他方式分享 📱');
+}
+
+function viewAttemptDetails(index) {
+    const detailsDiv = document.getElementById(`attemptDetails${index}`);
+    if (detailsDiv.style.display === 'none') {
+        detailsDiv.style.display = 'block';
+    } else {
+        detailsDiv.style.display = 'none';
+    }
+}
+
+function saveProgress() {
+    const name = document.getElementById('name').value;
+    const form = document.getElementById('form').value;
+    
+    if (!name || !form) {
+        alert("请先填写个人信息！");
+        return;
+    }
+    
+    const progress = {
+        name,
+        form,
+        answers: []
+    };
+    
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        progress.answers.push(selected ? selected.value : null);
+    });
+    
+    localStorage.setItem('sejarahBab5QuizProgress', JSON.stringify(progress));
+    alert("进度已保存！你可以稍后回来继续完成测验。");
+}
+
+function loadProgress() {
+    const progress = JSON.parse(localStorage.getItem('sejarahBab5QuizProgress'));
+    
+    if (!progress) {
+        alert("没有找到保存的进度！");
+        return;
+    }
+    
+    document.getElementById('name').value = progress.name;
+    document.getElementById('form').value = progress.form;
+    
+    progress.answers.forEach((answer, index) => {
+        if (answer) {
+            const radio = document.querySelector(`input[name="q${index}"][value="${answer}"]`);
+            if (radio) {
+                radio.checked = true;
+                // 添加视觉选中效果
+                const label = radio.closest('label');
+                if (label) {
+                    label.classList.add('selected');
+                }
+            }
+        }
+    });
+    
+    alert("进度已加载！你可以继续完成测验。");
+}
+
+window.onload = function() {
+    const qDiv = document.getElementById('questions');
+    questions.forEach((q, index) => {
+        const div = document.createElement('div');
+        div.className = "question";
+        div.innerHTML = `<p><strong>第${index + 1}题.</strong> ${q.q}</p>` +
+                        q.options.map((opt, optIndex) => `
+                            <label onclick="selectOption(this, ${index}, ${optIndex})">
+                                <input type="radio" name="q${index}" value="${opt}">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('');
+        qDiv.appendChild(div);
+        
+        // 添加radio button change事件监听器
+        div.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    // 清除同一题目其他选项的selected样式
+                    const questionDiv = this.closest('.question');
+                    const allLabels = questionDiv.querySelectorAll('label');
+                    allLabels.forEach(label => label.classList.remove('selected'));
+                    
+                    // 给当前选择的选项添加selected样式
+                    const currentLabel = this.closest('label');
+                    if (currentLabel) {
+                        currentLabel.classList.add('selected');
+                    }
+                }
+            });
+        });
+    });
+    
+    // Check if there's saved progress
+    if (localStorage.getItem('sejarahBab5QuizProgress')) {
+        if (confirm("检测到有保存的进度，是否加载？")) {
+            loadProgress();
+        }
+    }
+}
+
+// 添加选项选择函数，提供更好的视觉反馈
+function selectOption(labelElement, questionIndex, optionIndex) {
+    // 清除同一题目的其他选项的selected样式
+    const questionDiv = labelElement.closest('.question');
+    const allLabels = questionDiv.querySelectorAll('label');
+    allLabels.forEach(label => label.classList.remove('selected'));
+    
+    // 给当前选择的选项添加selected样式
+    labelElement.classList.add('selected');
+    
+    // 确保radio button被选中
+    const radioButton = labelElement.querySelector('input[type="radio"]');
+    radioButton.checked = true;
+    
+    // 设置正确的value值
+    radioButton.value = questions[questionIndex].options[optionIndex];
+}
+</script>
+
+</body>
+</html>
